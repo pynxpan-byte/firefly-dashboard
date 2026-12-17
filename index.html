@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <title>โครงการฟื้นฟูหิ่งห้อย วัน-ชี-จรรย์</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: project report, calm and exact, Thai first
    IDEA: a night survey log of a pond — dark water band at the top, glow marks for counts
    PICTURE: one shared-time timeline of every number in the project
-   COLOUR and TYPE: pond teal field, firefly lime accent, white paper; IBM Plex Sans Thai
+   COLOUR and TYPE: pond teal field, firefly lime accent, white paper; IBM Plex Sans Thai (headings), IBM Plex Sans Thai Looped (body)
    LAYOUT: band with finding + figures, timeline, photos, data tables, decision, problems */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1412);--ink:light-dark(#0f1f1c,#e7efeb);--mut:light-dark(#566763,#9db0aa);
@@ -23,7 +23,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Thai Looped",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:linear-gradient(180deg,rgba(9,30,27,.78),rgba(9,30,27,.94)),url(img/hero.jpg) center 60%/cover,var(--pond);color:#eaf6f1;position:relative;overflow:hidden}
@@ -42,6 +42,7 @@ nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px sol
 nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);flex:none}
 nav a:hover,nav a:focus-visible{border-color:var(--c-larvae);outline:none}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+h1,h2,h3,h4{font-family:"IBM Plex Sans Thai",system-ui,sans-serif}
 h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
 h3{font-size:17px;margin:0 0 8px}
 .hint{color:var(--mut);font-size:14px;margin:0 0 16px;max-width:60em}
