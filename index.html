@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard โครงการหิ่งห้อย วัน-ชี-จรรย์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: executive report, calm and exact, Thai first
+   IDEA: a night survey log of a pond — dark water band at the top, glow marks for counts
+   PICTURE: one shared-time timeline of every number in the project
+   COLOUR and TYPE: pond teal field, firefly lime accent, white paper; IBM Plex Sans Thai
+   LAYOUT: band with finding + figures, timeline full width, funnel, decision cards, money */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1412);--ink:light-dark(#0f1f1c,#e7efeb);--mut:light-dark(#566763,#9db0aa);
+--line:light-dark(#dde5e2,#22342f);--panel:light-dark(#f3f7f5,#101f1c);
+--pond:#0f3b36;--glow:#d3f04f;
+--c-brood:light-dark(#6d6a8f,#aaa7d0);--c-lab:light-dark(#2f6fa3,#7db7e6);--c-larvae:light-dark(#127566,#4cc9b0);
+--c-adult:light-dark(#7c9a12,#c6e84a);--c-count:light-dark(#c98a10,#f2bf4a);--c-site:light-dark(#566763,#9db0aa);
+--c-money:light-dark(#0f3b36,#9fd8cc);--ok:light-dark(#127566,#4cc9b0);--bad:light-dark(#b3412e,#f08a74);--warn:light-dark(#a8670a,#f2bf4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(180deg,rgba(9,30,27,.78),rgba(9,30,27,.94)),url(img/hero.jpg) center 60%/cover,var(--pond);color:#eaf6f1;position:relative;overflow:hidden}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+figure{margin:0}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--panel)}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.45}
+.gal .wide{grid-column:1/-1}
+.gal .wide img{aspect-ratio:auto;max-height:520px;object-fit:contain;background:#fff}
+.lc{width:100%;border-radius:8px;margin-top:12px;display:block;background:#fff}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.hero .sub{color:#a9cbc2;font-size:14px;margin:0}
+.hero .take{font-size:clamp(17px,1.8vw,20px);max-width:52em;margin:18px 0 0}
+.hero .take b{color:var(--glow);font-weight:600;white-space:nowrap}
+.dots{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px;position:relative}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px}
+.kpi .l{font-size:13px;color:#a9cbc2}
+.kpi .v{font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.15;margin:4px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .v small{font-size:14px;font-weight:400;color:#a9cbc2;margin-left:4px}
+.kpi .n{font-size:13px;color:#a9cbc2}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 16px;max-width:60em}
+.note{color:var(--mut);font-size:13px;margin:12px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.tlwrap{overflow-x:auto;position:relative}
+.tl{position:relative;min-width:680px}
+.tl svg{display:block}
+.tl text{font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.18);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;z-index:3}
+.tip div+div{color:var(--mut)}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--mut)}
+ul{margin:0;padding-left:1.2em}li{margin:2px 0}
+.fun{display:grid;gap:10px}
+.fr .fl{font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.fr .fl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:16px;border-radius:3px;background:var(--c-larvae)}
+.bar.est{background:transparent;border:1.5px dashed var(--c-larvae)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.opt{display:flex;flex-direction:column;gap:6px}
+.opt .tag{font-size:13px;color:var(--mut)}
+.opt .cost{font-size:clamp(26px,3vw,32px);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.opt .cost small{font-size:14px;font-weight:400;color:var(--mut)}
+.opt .meta{font-size:13px;color:var(--mut)}
+.opt h4{font-size:13px;margin:10px 0 2px}
+.opt ul{font-size:15px}
+.pro{color:var(--ok)}.con{color:var(--bad)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:var(--mut);font-size:13px}
+tfoot td,tfoot th{font-weight:600;border-bottom:0}
+.scroll{overflow-x:auto}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1150px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <svg class="dots" aria-hidden="true" id="dots"></svg>
+  <div class="wrap" style="position:relative">
+    <h1>โครงการฟื้นฟูหิ่งห้อยน้ำจืด วัน-ชี-จรรย์</h1>
+    <p class="sub">สรุปผลงานสำหรับผู้บริหาร · ข้อมูลภาคสนามถึง 28 พ.ย. 2569 · ดำเนินงานโดย มหาวิทยาลัยเกษตรศาสตร์</p>
+    <p class="take">ปล่อยตัวหนอนแล้ว <b id="t-larvae"></b> ตัว และตัวเต็มวัย <b id="t-adults"></b> ตัว หิ่งห้อยที่นับได้ในพื้นที่เพิ่มจาก <b id="t-first"></b> ตัว (ก.ค.) เป็น <b id="t-last"></b> ตัว (พ.ย.) และพบการผสมพันธุ์ในพื้นที่แล้ว 2 ครั้ง ต้องตัดสินใจว่าจะปิดโครงการสิ้น ม.ค. 2570 หรือต่ออีก 3 หรือ 6 เดือน</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>Timeline โครงการ ก.ค. 2568 – ก.ค. 2570</h2>
+  <p class="hint">ทุกแถวใช้แกนเวลาเดียวกัน แต่ละแถวมีสเกลตัวเลขของตัวเอง ชี้หรือแตะที่จุดหรือแท่งเพื่อดูรายละเอียด ช่วงสีจางทางขวาคือแผนหลังวันนี้ จุดกลวงและกรอบเส้นประคือค่าประมาณหรือแผน</p>
+  <div class="card"><div class="tlwrap"><div class="tl" id="tl"></div></div>
+    <p class="note">คืนที่มีการปล่อยตัวเต็มวัย ยอดที่นับรวมตัวที่เพิ่งปล่อยด้วย · 16 ก.ย. 69 ไม่ได้ปล่อยแต่นับได้ 23 ตัว และพบตัวหนอนเรืองแสงนอกกระชัง · ก.ย. 69 งดปล่อยเพราะน้ำแห้ง</p>
+    <details><summary>รายละเอียดเหตุการณ์ในพื้นที่</summary><ul id="evlist"></ul></details>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>ภาพจากพื้นที่และงานที่ทำ</h2>
+  <p class="hint">ภาพจากรายงานความก้าวหน้า 9 เดือนของ มก. สไลด์ มก. และแบบแพจาก Another :L</p>
+  <div class="gal">
+    <figure><img src="img/lotus.jpg" alt="บ่อบัวที่จุดสำรวจที่ 2" loading="lazy"><figcaption>จุดสำรวจที่ 2 พบหิ่งห้อยราว 80–100 ตัว (สไลด์ มก. ก.ย. 2568)</figcaption></figure>
+    <figure><img src="img/pond.jpg" alt="อ่างห้วยตู้ล่างตอนเย็น" loading="lazy"><figcaption>อ่างห้วยตู้ล่าง หนึ่งในแหล่งพ่อแม่พันธุ์ที่สำรวจ (รายงาน มก. ภาพที่ 1)</figcaption></figure>
+    <figure><img src="img/rafts.jpg" alt="แพลอยน้ำต้นแบบปลูกพืชน้ำ" loading="lazy"><figcaption>แพต้นแบบปลูกพืชน้ำ (รายงาน มก. ภาพที่ 3)</figcaption></figure>
+    <figure><img src="img/rafts_shore.jpg" alt="แพริมตลิ่งเชิงเขา" loading="lazy"><figcaption>แพริมตลิ่งเชิงเขา จัดวางเว้นช่องสำหรับกระชัง (รายงาน มก. ภาพที่ 3)</figcaption></figure>
+    <figure><img src="img/larva.jpg" alt="ตัวหนอนหิ่งห้อยก่อนปล่อย" loading="lazy"><figcaption>ตัวหนอนระยะที่ 5 ก่อนปล่อยครั้งแรก 1 พ.ค. 2569 (รายงาน มก. ภาพที่ 6)</figcaption></figure>
+    <figure class="wide"><img src="img/raftdesign.jpg" alt="แบบโมดูลแพไม้ไผ่ 1 ชั้น ขนาด 1×1 เมตร พร้อมชั้นวัสดุ" loading="lazy"><figcaption>แบบโมดูลแพไม้ไผ่ 1×1 ม. แบบ 1 ชั้น: ไม้ไผ่ 3 ชั้น ปู geotextile วัสดุรองปลูก และวัสดุปลูก (Another :L, 4 ธ.ค. 2568)</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h3>จากตัวหนอนในแล็บ ถึงจำนวนที่ปล่อยได้ (ตัว)</h3>
+    <p class="hint">ตัวหนอนวัยแรกตายระหว่างทางมาก จากชุดปัจจุบันคาดว่า L1–L4 รอดถึง L5–L6 ราว <b id="surv"></b> ส่วนที่ไม่ได้ปล่อยคือส่วนที่ตาย ส่วนที่เลี้ยงต่อเป็นพ่อแม่พันธุ์รุ่นถัดไป และส่วนที่ไม่มีบันทึก</p>
+    <div class="fun" id="fun"></div>
+    <p class="note">วงจรชีวิต S. aquatilis ราว 114 วัน: ไข่ 11 วัน · L1–L4 38 วัน · L5 13 วัน · L6 31 วัน · ดักแด้ 4 วัน · ตัวเต็มวัย 17 วัน (ข้อมูลจาก มก.) · ตัวหนอนรุ่น F2 แยกระยะรวมได้ <span id="f2"></span> ตัว ส่วนรายงานระบุ 18,134 ตัว</p>
+    <img class="lc" src="img/lifecycle.jpg" alt="แผนภาพวงจรชีวิตหิ่งห้อยน้ำจืด S. aquatilis ตั้งแต่ไข่ ตัวหนอน 6 ระยะ ดักแด้ จนถึงตัวเต็มวัย" loading="lazy">
+    <p class="note">ภาพ: วงจรชีวิต S. aquatilis จากสไลด์ มก.</p>
+  </div>
+  <div class="card">
+    <h3>ข้อมูลที่ต้องรู้ก่อนตัดสินใจ</h3>
+    <ul>
+      <li>หลังสิ้น ม.ค. 2570 ยังไม่มีงบรองรับ</li>
+      <li>ตัวหนอนในแล็บ 5,000 ตัว (L1–L4) คาดว่าจะได้ L5–L6 ราว 1,200 ตัว ราวต้น ก.พ. 2570</li>
+      <li>ยังไม่ชัดว่าตัวเต็มวัย 600 ตัวที่จะปล่อยก่อนปิดโครงการมาจากชุดไหน</li>
+    </ul>
+    <h3 style="margin-top:16px">ต้องยืนยันกับ มก.</h3>
+    <ul>
+      <li>ตารางอัตรารอดแต่ละระยะ และที่มาของตัวเต็มวัย 600 ตัว</li>
+      <li>ใบเสนอราคา 3 และ 6 เดือน แบบไม่รวมค่าตอบแทนอาจารย์</li>
+      <li>ค่าใช้จ่ายฝั่งบริษัท: ที่พักทีมวิจัย รถ หอยและแหนที่เติมทุกสัปดาห์ ซ่อมแพและกระชัง</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>ทางเลือกหลังสิ้น ม.ค. 2570</h2>
+  <p class="hint">งบเพิ่มคือเงินที่จ่ายให้ มก. อาจารย์ไม่รับค่าตอบแทนทั้งกรณี 3 และ 6 เดือน ยังไม่รวมค่าใช้จ่ายฝั่งบริษัท</p>
+  <div class="grid3">
+    <div class="card opt">
+      <div class="tag">ทางเลือก ก</div><h3>ปิดโครงการตามกำหนด</h3>
+      <div class="cost">0 <small>บาท งบเพิ่ม</small></div><div class="meta">สิ้นสุด 31 ม.ค. 2570</div>
+      <h4>งานที่เหลือ</h4><ul><li>ปล่อยตัวหนอน L5–L6 ราว 1,200 ตัวในกระชังที่มี และตัวเต็มวัย 600 ตัว</li><li>ม.ค. ปล่อยอีก 1 รอบ แล้วส่งมอบ</li></ul>
+      <h4 class="pro">ข้อดี</h4><ul><li>ไม่ใช้งบเพิ่ม จบตามสัญญา</li></ul>
+      <h4 class="con">ข้อเสีย</h4><ul><li class="warn">เวลาไม่ทัน: ตัวหนอนชุดปัจจุบันถึง L5–L6 ราวต้น ก.พ. 70 หลังวันปิด</li><li class="warn">ตัวเต็มวัย 600 ตัวยังไม่ชัดว่ามาจากชุดไหน ถ้ามาจากชุดเดียวกันจะได้ราว มี.ค. 70</li><li>ไม่มีผลติดตามว่าหิ่งห้อยตั้งถิ่นฐานได้จริง</li><li>บริษัทต้องดูแลเอง รวมถึงเติมหอยในกระชังทุกสัปดาห์</li></ul>
+    </div>
+    <div class="card opt">
+      <div class="tag">ทางเลือก ข</div><h3>ต่ออีก 3 เดือน</h3>
+      <div class="cost"><span id="c3"></span> <small>บาท</small></div><div class="meta">สิ้นสุดราว 30 เม.ย. 2570</div>
+      <h4>งาน</h4><ul><li>เลี้ยงตัวหนอน L1–L4 อีก 5,000 ตัวจนเป็น L5–L6 แล้วปล่อยรอบสุดท้าย</li><li>ถ้ารอดเท่าชุดปัจจุบัน จะได้ L5–L6 ราว 1,200 ตัวต่อ 5,000 ตัว</li></ul>
+      <h4 class="pro">ข้อดี</h4><ul><li>ใช้งบครึ่งหนึ่งของ 6 เดือน</li><li>พอสำหรับเลี้ยงและปล่อยตามแผน</li></ul>
+      <h4 class="con">ข้อเสีย</h4><ul><li>จบช่วงหน้าแล้งน้ำลด (ก.พ.–เม.ย.)</li><li>ไม่มีเวลาดูว่าหิ่งห้อยรุ่นใหม่เกิดเองในพื้นที่หรือไม่</li><li>ถ้าการเลี้ยงล่าช้า ไม่มีเวลาสำรอง</li></ul>
+    </div>
+    <div class="card opt">
+      <div class="tag">ทางเลือก ค</div><h3>ต่ออีก 6 เดือน</h3>
+      <div class="cost"><span id="c6"></span> <small>บาท</small></div><div class="meta">สิ้นสุดราว 31 ก.ค. 2570</div>
+      <h4>งาน</h4><ul><li>งานเดียวกับ 3 เดือน แล้วติดตามตัวเต็มวัยรุ่นใหม่ในต้นฤดูฝน</li></ul>
+      <h4 class="pro">ข้อดี</h4><ul><li>ครอบคลุมต้นฤดูฝน (พ.ค.–ก.ค.) ที่หิ่งห้อยมีมาก ได้ผลว่าประชากรตั้งถิ่นฐานได้จริงหรือไม่</li><li>มีเวลาสำรองแก้ปัญหาระดับน้ำ</li><li>ฝึกพนักงานให้ดูแลต่อเองได้</li></ul>
+      <h4 class="con">ข้อเสีย</h4><ul><li>ใช้งบเป็นสองเท่าของ 3 เดือน</li><li>ค่าภาคสนามฝั่งบริษัท (ที่พัก รถ หอย แหน) นานขึ้น</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="card">
+    <h3>งบที่จ่ายให้ มก. แยกตามหมวด (บาท)</h3>
+    <div class="scroll"><table><thead><tr><th>หมวด</th><th>ต่อเดือน</th><th>3 เดือน</th><th>6 เดือน</th></tr></thead><tbody id="bud"></tbody><tfoot><tr><th>รวม</th><td></td><td id="b3"></td><td id="b6"></td></tr></tfoot></table></div>
+    <p class="note">อัตราเจ้าหน้าที่และวัสดุตามสัญญาเดิม ค่าอำนวยการคือส่วนที่เหลือให้ยอด 6 เดือนเท่ากับ 288,450 บาท รอ มก. ยืนยันรายละเอียดหมวด</p>
+  </div>
+  <div class="card">
+    <h3>สัญญา</h3>
+    <ul>
+      <li>สัญญาหลัก 1,000,000 บาท ระยะ 18 เดือน (1 ก.ค. 2568 – 31 ธ.ค. 2569)</li>
+    </ul>
+    <h3 style="margin-top:16px">ความเสี่ยงหลักในพื้นที่</h3>
+    <ul>
+      <li>ระดับน้ำขึ้นลงตามฤดู ทำให้แพคว่ำหรือเกยตื้น</li>
+      <li>กระชังชำรุด และแหนรั่วหรือหมดซ้ำหลายครั้ง</li>
+      <li>แสงไฟกลางคืนรบกวน หิ่งห้อยบินไปโซนที่พัก</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">ที่มา: รายงานความก้าวหน้า 9 เดือน มก. (22 เม.ย. 2569), บันทึกกิจกรรมภาคสนาม @OCC (พ.ค.–พ.ย. 2569), สไลด์ OCC firefly project, เอกสารสัญญา, แบบแพ Another :L · ภาพพื้นหลังหิ่งห้อยเหนือบ่อบัวจากสไลด์ มก. · ปรับปรุง 7 ธ.ค. 2569</div></footer>
+
+<script>
+{
+const brood=[["2025-08-22",39,13],["2025-09-20",111,26],["2025-10-17",37,34],["2025-11-14",55,27],["2025-12-25",6,5]];
+const rel=[["2026-05-01",200,0],["2026-06-12",300,0],["2026-07-17",300,40],["2026-08-21",300,85],["2026-10-16",300,63],["2026-11-28",400,105]];
+const counts=[["2026-07-17",10,"นับก่อนปล่อย"],["2026-07-26",4,""],["2026-08-02",6,""],["2026-08-21",16,""],["2026-09-05",13,""],["2026-09-16",23,"เดือนที่งดปล่อย พบการผสมพันธุ์"],["2026-10-16",16,""],["2026-11-28",30,"หลังปล่อย พบคู่ผสมพันธุ์"]];
+const lab={F1:{L5:416,L6:836},F2:{L1:4049,L2:2646,L3:3190,L4:6690,L5:865,L6:685}};
+const stockNow=5000, readySoon=1200;
+const budget=[["เจ้าหน้าที่เพาะเลี้ยง ป.โท",18000,54000,108000],["เจ้าหน้าที่ ป.ตรี",15000,45000,90000],["ค่าตอบแทนอาจารย์ (ไม่รับ)",0,0,0],["วัสดุ อุปกรณ์ อาหารเพาะเลี้ยง",7500,22500,45000],["ค่าอำนวยการและอื่น ๆ",null,22725,45450]];
+const pays=[];
+const site=[["2025-08-01",1,"สำรวจ","สำรวจพื้นที่ การใช้ไฟ ระดับน้ำ และแหล่งพ่อแม่พันธุ์"],["2025-11-14",0,"แพต้นแบบ","ทีมออกแบบไทยลงพื้นที่ สั่งแพต้นแบบ 3 แพ"],["2025-12-04",0,"แบบแพ","แบบโมดูลแพไม้ไผ่ 1×1 ม."],["2026-02-01",1,"ปลูกพืช","ปลูกพืชลงแพ ทำกองดินสำหรับเข้าดักแด้"],["2026-03-01",1,"กระชัง","ติดตั้งกระชัง ปล่อยแหนและหอยจากบ่อบัว"],["2026-04-01",1,"น้ำลด","น้ำลดประมาณ 60 ซม. แพริมตลิ่ง 2 แพเกยตื้น"],["2026-07-17",0,"+50 แพ","ลงแพเพิ่ม 50 แพ น้ำสูงระดับเอว แพใหญ่คว่ำ"],["2026-08-01",0,"+50 แพ","ลงแพเพิ่ม 50 แพตามแบบใหม่"],["2026-09-16",0,"น้ำแห้ง","น้ำแห้ง แพเกยตื้น ขุดร่องน้ำ งดปล่อย พบการผสมพันธุ์"],["2026-10-16",0,"อบรม","อบรมพนักงานประมาณ 20 คน"],["2026-11-28",0,"11 กระชัง","ทำกระชังเพิ่ม 4 รวม 11 กระชัง พบคู่ผสมพันธุ์"]];
+
+const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const pd=s=>new Date(s+"T00:00:00Z");
+const fmt=n=>Number(n).toLocaleString("en-US");
+const thFull=d=>d.getUTCDate()+" "+TM[d.getUTCMonth()]+" "+(d.getUTCFullYear()+543);
+const thMY=d=>TM[d.getUTCMonth()]+" "+String((d.getUTCFullYear()+543)%100).padStart(2,"0");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const sum=(a,f)=>a.reduce((s,r)=>s+f(r),0);
+
+const larvaeTot=sum(rel,r=>r[1]), adultTot=sum(rel,r=>r[2]);
+const stages=Object.values(lab).flatMap(g=>Object.entries(g));
+const labAll=sum(stages,s=>s[1]), labLate=sum(stages.filter(s=>s[0]==="L5"||s[0]==="L6"),s=>s[1]);
+const f2=sum(Object.values(lab.F2),v=>v), earlyPct=Math.round((labAll-labLate)/labAll*100);
+const surv=readySoon/stockNow, estReady=Math.round((labLate+(labAll-labLate)*surv)/100)*100;
+const b3=sum(budget,r=>r[2]), b6=sum(budget,r=>r[3]), paid=sum(pays,p=>p[1]);
+const broodTot=sum(brood,b=>b[1]+b[2]);
+
+$("t-larvae").textContent=fmt(larvaeTot);$("t-adults").textContent=fmt(adultTot);
+$("t-first").textContent=counts[0][1];$("t-last").textContent=counts[counts.length-1][1];
+$("surv").textContent=Math.round(surv*100)+"%";$("f2").textContent=fmt(f2);
+$("c3").textContent=fmt(b3);$("c6").textContent=fmt(b6);$("b3").textContent=fmt(b3);$("b6").textContent=fmt(b6);
+
+
+const kp=[["แม่พันธุ์ที่เก็บจากธรรมชาติ",broodTot,"5 รอบ ส.ค.–ธ.ค. 2568"],["ตัวหนอนในแล็บทุกระยะ ณ 22 เม.ย. 69",labAll,"ยอดนับ ณ วันเดียว · "+earlyPct+"% ยังเป็น L1–L4"],["ตัวหนอนที่ปล่อยลงพื้นที่",larvaeTot,rel.length+" รอบ พ.ค.–พ.ย. 2569"],["ตัวเต็มวัยที่ปล่อยลงพื้นที่",adultTot,rel.filter(r=>r[2]>0).length+" รอบ ก.ค.–พ.ย. 2569"],["หิ่งห้อยที่นับได้ล่าสุด",counts[counts.length-1][1],"28 พ.ย. 2569 · ครั้งแรก 17 ก.ค. นับได้ "+counts[0][1]+" ตัว"],["ตัวหนอนในแล็บตอนนี้ (L1–L4)",stockNow,"อีก 2 เดือนพร้อมปล่อยราว "+fmt(readySoon)+" ตัว · กระชัง 11 กระชัง"]];
+$("kpis").innerHTML=kp.map(k=>`<div class="kpi"><div class="l">${esc(k[0])}</div><div class="v">${fmt(k[1])}<small>ตัว</small></div><div class="n">${esc(k[2])}</div></div>`).join("");
+
+$("bud").innerHTML=budget.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]==null?"":fmt(r[1])}</td><td>${fmt(r[2])}</td><td>${fmt(r[3])}</td></tr>`).join("");
+$("evlist").innerHTML=site.map(s=>`<li>${esc((s[1]?thMY:thFull)(pd(s[0])))} — ${esc(s[3])}</li>`).join("");
+
+const fun=[["ตัวหนอนในแล็บทุกระยะ (22 เม.ย. 69)",labAll,false],["คาดว่าโตถึง L5–L6 (ประมาณ)",estReady,true],["ปล่อยเป็นตัวหนอน (พ.ค.–พ.ย. 69)",larvaeTot,false],["ปล่อยเป็นตัวเต็มวัย (ก.ค.–พ.ย. 69)",adultTot,false]];
+$("fun").innerHTML=fun.map(f=>`<div class="fr"><div class="fl"><span>${esc(f[0])}</span><b>${f[2]?"~":""}${fmt(f[1])}</b></div><div class="bar${f[2]?" est":""}" style="width:${Math.max(.5,f[1]/labAll*100)}%"></div></div>`).join("");
+
+const dotsSvg=$("dots");
+const drawDots=()=>{const W=dotsSvg.clientWidth,H=dotsSvg.clientHeight;let s="",seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<26;i++){const x=r()*W,y=r()*H,rad=1+r()*2.2;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad*4).toFixed(1)}" fill="#d3f04f" opacity=".08"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="#d3f04f" opacity=".7"/>`}
+  dotsSvg.setAttribute("viewBox",`0 0 ${W} ${H}`);dotsSvg.innerHTML=s};
+
+const tl=$("tl");
+const lanes=[["brood","เก็บพ่อแม่พันธุ์จากธรรมชาติ (ตัว)",66],["lab","ตัวหนอนในห้องแล็บ (ตัว)",66],["larvae","ปล่อยตัวหนอน L5–L6 (ตัว)",66],["adults","ปล่อยตัวเต็มวัย (ตัว)",66],["count","หิ่งห้อยที่นับได้ในพื้นที่ (ตัว/คืน)",66],["site","งานพื้นที่ แพ และกระชัง",66],["money","สัญญาและทางเลือก (บาท)",92]];
+const tips=[];
+const drawTL=()=>{
+  const W=Math.max(680,tl.clientWidth),L=4,R=18,top=26;
+  const t0=pd("2025-07-01").getTime(),t1=pd("2027-08-15").getTime();
+  const x=d=>L+(d.getTime()-t0)/(t1-t0)*(W-L-R);
+  const ln={};let yy=top;for(const l of lanes){ln[l[0]]={y0:yy,top:yy+30,base:yy+l[2]-6};yy+=l[2]}
+  const bottom=yy,H=bottom+28;tips.length=0;
+  const now=new Date(),today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+  let s="";const tx=Math.min(Math.max(x(today),L),W-R);
+  s+=`<rect x="${tx}" y="${top-6}" width="${Math.max(0,W-R-tx)}" height="${bottom-top+6}" fill="var(--line)" opacity=".45"/>`;
+  for(let y=2025,m=6;y<2027||m<=7;){const d=new Date(Date.UTC(y,m,1)),px=x(d);
+    if(m%3===0){s+=`<line x1="${px}" x2="${px}" y1="${top-6}" y2="${bottom}" stroke="var(--line)"/><text x="${px}" y="${bottom+18}" font-size="12" fill="var(--mut)" text-anchor="middle">${thMY(d)}</text>`}
+    m++;if(m>11){m=0;y++}}
+  s+=`<line x1="${L}" x2="${W-R}" y1="${bottom}" y2="${bottom}" stroke="var(--mut)"/>`;
+  s+=`<line x1="${tx}" x2="${tx}" y1="${top-6}" y2="${bottom}" stroke="var(--mut)" stroke-dasharray="4 3"/><text x="${tx}" y="${top-11}" font-size="12" fill="var(--mut)" text-anchor="middle">วันนี้ ${thFull(today)}</text>`;
+  lanes.forEach((l,i)=>{const y0=ln[l[0]].y0;if(i)s+=`<line x1="${L}" x2="${W-R}" y1="${y0-2}" y2="${y0-2}" stroke="var(--line)"/>`;s+=`<text x="${L}" y="${y0+12}" font-size="13" font-weight="600" fill="var(--ink)">${l[1]}</text>`});
+  const lab_=(px,py,t,anchor)=>`<text x="${px}" y="${py}" font-size="11" fill="var(--ink)" text-anchor="${anchor||"middle"}" style="font-variant-numeric:tabular-nums">${esc(t)}</text>`;
+  const labels=(rows,fx,fy,ft)=>{let last=-1e9,o="";rows.slice().sort((a,b)=>fx(a)-fx(b)).forEach(r=>{const px=fx(r);if(px-last<30)return;last=px;o+=lab_(px,fy(r),ft(r))});return o};
+  const hit=(cx,cy,rad,lines)=>{tips.push(lines);return `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="transparent" data-t="${tips.length-1}"/>`};
+  const bars=(key,rows,col,tf)=>{const l=ln[key],mx=Math.max(...rows.map(r=>r.v))||1,y=v=>l.base-(v/mx)*(l.base-l.top);let o="";
+    rows.forEach(r=>{o+=`<rect x="${x(r.d)-3}" y="${y(r.v)}" width="6" height="${l.base-y(r.v)}" rx="1" fill="${col}"/>`});
+    o+=labels(rows,r=>x(r.d),r=>y(r.v)-4,r=>fmt(r.v));rows.forEach(r=>{o+=hit(x(r.d),y(r.v),12,tf(r))});return o};
+  s+=bars("brood",brood.map(b=>({d:pd(b[0]),v:b[1]+b[2],m:b[1],f:b[2]})),"var(--c-brood)",r=>[thFull(r.d),"เก็บได้ "+fmt(r.v)+" ตัว","♂ "+r.m+" · ♀ "+r.f]);
+  s+=bars("larvae",rel.filter(r=>r[1]>0).map(r=>({d:pd(r[0]),v:r[1]})),"var(--c-larvae)",r=>[thFull(r.d),"ปล่อยตัวหนอน "+fmt(r.v)+" ตัว"]);
+  s+=bars("adults",rel.filter(r=>r[2]>0).map(r=>({d:pd(r[0]),v:r[2]})),"var(--c-adult)",r=>[thFull(r.d),"ปล่อยตัวเต็มวัย "+fmt(r.v)+" ตัว"]);
+  {const l=ln.count,rows=counts.map(c=>({d:pd(c[0]),v:c[1],n:c[2]})),mx=Math.max(...rows.map(r=>r.v)),y=v=>l.base-(v/mx)*(l.base-l.top);
+    s+=`<polyline fill="none" stroke="var(--c-count)" stroke-width="2" points="${rows.map(r=>x(r.d)+","+y(r.v)).join(" ")}"/>`;
+    rows.forEach(r=>{s+=`<circle cx="${x(r.d)}" cy="${y(r.v)}" r="3" fill="var(--c-count)"/>`});
+    s+=labels(rows,r=>x(r.d),r=>y(r.v)-6,r=>r.v);rows.forEach(r=>{s+=hit(x(r.d),y(r.v),10,[thFull(r.d),"นับได้ "+r.v+" ตัว"].concat(r.n?[r.n]:[]))})}
+  {const l=ln.lab,pts=[{d:pd("2026-04-22"),v:labAll,t:"ตัวหนอนในแล็บทุกระยะ F1+F2 (รายงาน 9 เดือน)",p:0,a:0},{d:pd("2026-12-07"),v:stockNow,t:"ตัวหนอน L1–L4 ในแล็บ",p:0,a:0},{d:pd("2027-02-07"),v:readySoon,t:"คาดว่าโตถึง L5–L6 (ประมาณ)",p:1,a:1}],
+    mx=Math.max(...pts.map(p=>p.v)),y=v=>l.base-(v/mx)*(l.base-l.top);
+    pts.forEach(p=>{s+=`<line x1="${x(p.d)}" x2="${x(p.d)}" y1="${l.base}" y2="${y(p.v)}" stroke="var(--c-lab)" stroke-width="2"${p.p?' stroke-dasharray="3 3"':""}/><circle cx="${x(p.d)}" cy="${y(p.v)}" r="4.5" fill="${p.p?"var(--bg)":"var(--c-lab)"}" stroke="var(--c-lab)" stroke-width="1.5"/>`});
+    s+=labels(pts,p=>x(p.d),p=>y(p.v)-8,p=>(p.p?"~":"")+fmt(p.v));pts.forEach(p=>{s+=hit(x(p.d),y(p.v),11,[(p.a?thMY:thFull)(p.d),p.t,(p.p?"~":"")+fmt(p.v)+" ตัว"])})}
+  {const l=ln.site,yc=l.y0+40,last=[-1e9,-1e9];
+    site.forEach((e,i)=>{const px=x(pd(e[0]));s+=`<path d="M${px} ${yc-5}L${px+5} ${yc}L${px} ${yc+5}L${px-5} ${yc}Z" fill="var(--c-site)"/>`;
+      const k=i%2;if(px-last[k]>=48){last[k]=px;s+=`<text x="${px}" y="${k?yc+18:yc-9}" font-size="11" fill="var(--mut)" text-anchor="middle">${esc(e[2])}</text>`}
+      s+=hit(px,yc,10,[(e[1]?thMY:thFull)(pd(e[0])),e[3]])})}
+  {const y0=ln.money.y0,r1=y0+20,r2=y0+54,h=8;
+    const span=(a,b,row,txt,plan,end,lines)=>{const xa=x(pd(a)),xb=x(pd(b));tips.push(lines);
+      return `<rect x="${xa}" y="${row}" width="${Math.max(2,xb-xa)}" height="${h}" rx="2" fill="${plan?"transparent":"var(--c-money)"}" stroke="var(--c-money)"${plan?' stroke-dasharray="3 2"':""} data-t="${tips.length-1}"/>`+lab_(end?xb:xa,row+h+13,txt,end?"end":"start")};
+    s+=span("2025-07-01","2026-12-31",r1,"สัญญาหลัก 1,000,000 บาท · 18 เดือน",0,0,["1 ก.ค. 2568 – 31 ธ.ค. 2569","สัญญาหลัก 1,000,000 บาท"]);
+    s+=span("2027-02-01","2027-07-31",r1,"+6 เดือน "+fmt(b6),1,1,["1 ก.พ. – 31 ก.ค. 2570","ทางเลือกต่อ 6 เดือน "+fmt(b6)+" บาท"]);
+    s+=span("2027-02-01","2027-04-30",r2,"+3 เดือน "+fmt(b3),1,1,["1 ก.พ. – 30 เม.ย. 2570","ทางเลือกต่อ 3 เดือน "+fmt(b3)+" บาท"]);
+    const cx=x(pd("2027-01-31")),cy=r1+h/2;s+=`<path d="M${cx} ${cy-5}L${cx+5} ${cy}L${cx} ${cy+5}L${cx-5} ${cy}Z" fill="var(--bad)"/>`+hit(cx,cy,10,["31 ม.ค. 2570","ปิดโครงการถ้าไม่ต่อ"]);
+    const pr=pays.map(p=>({d:pd(p[0]),v:p[1],r:p[2],n:p[3]}));
+    pr.forEach(p=>{s+=`<circle cx="${x(p.d)}" cy="${r2+h/2}" r="4.5" fill="var(--c-money)"/>`});
+    s+=labels(pr,p=>x(p.d),()=>r2+h+13,p=>fmt(p.v));pr.forEach(p=>{s+=hit(x(p.d),r2+h/2,11,[thFull(p.d),"ชำระ "+fmt(p.v)+" บาท","ใบเสร็จ "+p.r+" · "+p.n])})}
+  tl.style.height=H+"px";
+  tl.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Timeline โครงการ ก.ค. 2568 ถึง ก.ค. 2570 แสดงการเก็บพ่อแม่พันธุ์ ตัวหนอนในแล็บ การปล่อย ยอดนับในพื้นที่ งานพื้นที่ และสัญญาและงบ">${s}</svg><div class="tip" hidden></div>`;
+};
+tl.addEventListener("pointerover",e=>{const t=e.target.closest("[data-t]");const tip=tl.querySelector(".tip");if(!t||!tip){if(tip)tip.hidden=true;return}
+  const lines=tips[+t.dataset.t];tip.innerHTML=lines.map(l=>`<div>${esc(l)}</div>`).join("");tip.hidden=false;
+  const box=tl.getBoundingClientRect(),r=t.getBoundingClientRect(),cx=r.left+r.width/2-box.left,w=tip.offsetWidth;
+  tip.style.left=Math.max(0,Math.min(tl.clientWidth-w,cx-w/2))+"px";tip.style.top=Math.max(0,r.top-box.top-tip.offsetHeight-6)+"px"});
+tl.addEventListener("pointerleave",()=>{const tip=tl.querySelector(".tip");if(tip)tip.hidden=true});
+const ro=new ResizeObserver(()=>{drawTL();drawDots()});ro.observe(tl);ro.observe(dotsSvg);
+}
+</script>
+</body>
+</html>
